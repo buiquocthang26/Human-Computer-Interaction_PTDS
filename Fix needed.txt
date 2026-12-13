@@ -1,2 +1,2 @@
-shared a state between file using file - should only use a set of file, all tab should share a state.
-implement Ranking. 
+implement Report
+Fix the layout to suit user's behaviours (Hand holding phone)
