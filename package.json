@@ -1,0 +1,10 @@
+{
+  "name": "ptds-hifi",
+  "version": "1.0.0",
+  "description": "PTDS hi-fi prototype (lab): Questions + Upload, CSV grading. No dependencies.",
+  "scripts": {
+    "start": "node server.js",
+    "sample": "node generate-sample.js"
+  },
+  "license": "MIT"
+}
