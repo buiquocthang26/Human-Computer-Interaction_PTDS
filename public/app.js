@@ -4,10 +4,18 @@ const bc = 'BroadcastChannel' in window ? new BroadcastChannel('ptds') : null;
 const api = (p, o) => fetch('/api' + p, o).then(r => { if (o && o.method && o.method !== 'GET') bc && bc.postMessage('changed'); return r; });
 const post = (p, b) => api(p, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b || {}) });
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const BACK = { questions: 'home', grading: 'home', ranking: 'grading', upload: 'home' };
+const BACK = { questions: 'home', grading: 'home', ranking: 'grading', report: 'home', history: 'report', read: 'report', send: 'report', download: 'report', upload: 'home' };
 let rejected = [], busy = false, tt;
 
-function toast(m) { toastEl.textContent = m; toastEl.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('show'), 2600); }
+function toast(m, act) {
+  toastEl.textContent = m;
+  if (act) {
+    const b = document.createElement('button'); b.textContent = act.label; b.onclick = () => { toastEl.classList.remove('show', 'sticky'); act.run(); }; toastEl.append(b);
+    if (act.sticky) { const x = document.createElement('button'); x.textContent = '✕'; x.className = 'x'; x.setAttribute('aria-label', 'Dismiss'); x.onclick = () => toastEl.classList.remove('show', 'sticky'); toastEl.append(x); }
+  }
+  toastEl.classList.toggle('act', !!act); toastEl.classList.toggle('sticky', !!(act && act.sticky)); toastEl.classList.add('show');
+  clearTimeout(tt); if (!(act && act.sticky)) tt = setTimeout(() => toastEl.classList.remove('show'), act ? 8000 : 2600);
+}
 function parseCsv(t) {
   const rows = []; let r = [], c = '', q = false;
   const end = () => { r.push(c); c = ''; if (r.some(x => x.trim())) rows.push(r); r = []; };
@@ -45,13 +53,20 @@ const shell = (title, side, body, route) => `<header class="top"><h1>${title}</h
 async function home() {
   await load();
   const n = S.gradedStudents, up = !S.hasKey ? 'Add answer key' : S.exams.length ? `${S.exams.length} ready to grade` : 'Key ready';
-  app.innerHTML = shell('PTDS', 'Hello, user', `<div class="tiles">
+  app.innerHTML = shell('PTDS', 'Hello, user', `<div class="homewrap"><div class="hometop"></div><div class="tiles">
     <button class="tile" data-go="questions"><b>Questions</b><small>${n ? 'Most missed' : 'No results yet'}</small></button>
     <button class="tile" data-go="grading"><b>Grading</b><small>${n ? n + ' students' : 'No results yet'}</small></button>
-    <button class="tile" disabled><b>Report</b><small>Coming soon</small></button>
+    <button class="tile" data-go="report"><b>Report</b><small>${n ? 'Send or download' : 'No results yet'}</small></button>
     <button class="tile" data-go="upload"><b>Upload</b><small>${up}</small></button></div>
-    <button class="link" id="reset">Reset demo data</button>`, 'home');
+    <button class="link" id="reset">Reset demo data</button></div>`, 'home');
   document.getElementById('reset').onclick = () => dialog('Delete the answer key, uploaded exams and results?', async () => { await post('/reset'); rejected = []; toast('Demo data cleared'); render(); });
+}
+function notice(msg, onOk) {
+  const d = document.createElement('div'); d.className = 'dlg';
+  d.innerHTML = `<div role="alertdialog"><p>${msg}</p><div class="pair" style="all:unset;display:flex;justify-content:center"><button class="btn pri" id="ok" style="width:auto">ok</button></div></div>`;
+  app.parentElement.appendChild(d);
+  d.querySelector('#ok').onclick = () => { d.remove(); onOk && onOk(); };
+  d.querySelector('#ok').focus();
 }
 function dialog(msg, onYes) {
   const d = document.createElement('div'); d.className = 'dlg';
@@ -160,6 +175,112 @@ async function ranking() {
     b.setAttribute('aria-expanded', String(!open)); b.nextElementSibling.hidden = open;
     b.querySelector('i').textContent = open ? '▸' : '▾';
   });
+}
+
+/* ---------- Report: send or download the class report built from the graded results ---------- */
+const RECIPIENTS = ['Principal', 'Huu Nghia', 'Dr. Mei'];
+const FMT = { pdf: 'PDF', csv: 'CSV', xlsx: 'Excel' };
+async function report() {
+  await load();
+  const none = !S.gradedStudents;
+  app.innerHTML = shell('Report', '', `<div class="menu">
+    <button class="item" data-go="read" ${none ? 'disabled' : ''}><b>Read Report</b><small>Ranking chart and analysis</small></button>
+    <button class="item" data-go="send" ${none ? 'disabled' : ''}><b>Send Report</b><small>Send it to the principal or a teacher</small></button>
+    <button class="item" data-go="download" ${none ? 'disabled' : ''}><b>Download Report</b><small>PDF or Excel file</small></button>
+    <button class="item" data-go="history"><b>History</b><small>Everything sent or downloaded</small></button></div>
+    ${none ? '<p class="hint" style="text-align:left">Grade some exams first. Read, Send and Download need results.</p>' : ''}`, 'report');
+}
+async function sendReport() {
+  await load();
+  if (!S.gradedStudents) return go('report');
+  app.innerHTML = shell('Send Report', '', `<div class="card form">
+    <label>To<select id="to"><option value="">Choose a recipient</option>${RECIPIENTS.map(r => `<option>${esc(r)}</option>`).join('')}</select></label>
+    <label>Type<select id="fmt"><option value="">Choose a format</option>${Object.entries(FMT).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
+    <p class="hint err" id="err"></p>
+    <div class="pair"><button class="btn" id="cancel">Cancel</button><button class="btn pri" id="sendbtn" style="width:auto" disabled>Send</button></div></div>`, 'send');
+  const to = el('to'), fmt = el('fmt'), btn = el('sendbtn');
+  to.onchange = fmt.onchange = () => { btn.disabled = !(to.value && fmt.value); };
+  el('cancel').onclick = () => go('report');
+  btn.onclick = async () => {
+    btn.disabled = true; btn.textContent = 'Sending…';
+    const r = await post('/report/send', { to: to.value, format: fmt.value }), j = await r.json();
+    if (!r.ok) { el('err').textContent = j.error; btn.textContent = 'Send'; btn.disabled = false; return; }
+    go('report');
+    toast(`Sent to ${j.to} (${FMT[j.format]})`, { label: 'Undo send', run: async () => { await api('/report/send/' + j.id, { method: 'DELETE' }); toast('Send undone'); } });
+  };
+}
+async function downloadReport() {
+  await load();
+  if (!S.gradedStudents) return go('report');
+  let fmt = null;
+  app.innerHTML = shell('Download Report', '', `<div class="card form"><p class="lead">Type</p>
+    <div class="choice" role="group" aria-label="File type"><button data-f="pdf" aria-pressed="false">PDF</button><button data-f="xlsx" aria-pressed="false">Excel</button></div>
+    <p class="hint err" id="err"></p>
+    <div class="pair"><button class="btn" id="cancel">Cancel</button><button class="btn pri" id="dlbtn" style="width:auto" disabled>Download</button></div></div>`, 'download');
+  app.querySelectorAll('.choice button').forEach(b => b.onclick = () => {
+    fmt = b.dataset.f; el('dlbtn').disabled = false;
+    app.querySelectorAll('.choice button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  });
+  el('cancel').onclick = () => go('report');
+  el('dlbtn').onclick = async () => {
+    const btn = el('dlbtn'); btn.disabled = true; btn.textContent = 'Preparing…';
+    const r = await post('/report/download', { format: fmt });
+    if (!r.ok) { el('err').textContent = (await r.json()).error; btn.textContent = 'Download'; btn.disabled = false; return; }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(await r.blob()); a.download = r.headers.get('X-Filename') || `Class-Report.${fmt}`;
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    go('report'); toast('Download success');
+  };
+}
+
+/* Read Report: class title, D3 bar chart of the ranking, and the generated analysis (text comes from the server so it matches the PDF/Excel) */
+function drawBands(host, bands) {
+  if (!window.d3) { host.innerHTML = '<ul class="files">' + bands.map(b => `<li><span class="nm">${b.name} (${esc(b.range)})</span><b>${b.count} (${b.pct}%)</b></li>`).join('') + '</ul>'; return; }
+  const W = 340, H = 190, m = { top: 10, right: 78, bottom: 30, left: 82 }, max = Math.max(1, d3.max(bands, d => d.count));
+  const color = { Excellent: 'var(--ok)', Good: 'var(--act)', Struggle: 'var(--miss)' };
+  const ticks = Math.min(5, max);
+  const x = d3.scaleLinear().domain([0, max]).nice().range([m.left, W - m.right]);
+  const y = d3.scaleBand().domain(bands.map(d => d.name)).range([m.top, H - m.bottom]).padding(0.32);
+  const svg = d3.select(host).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+    .attr('aria-label', 'Student ranking: ' + bands.map(b => `${b.name} ${b.count} of ${bands.reduce((t, o) => t + o.count, 0)} students`).join(', '));
+  svg.append('g').attr('class', 'grid').selectAll('line').data(x.ticks(ticks).filter(Number.isInteger)).join('line')
+    .attr('x1', d => x(d)).attr('x2', d => x(d)).attr('y1', m.top).attr('y2', H - m.bottom);
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.bottom})`)
+    .call(d3.axisBottom(x).ticks(ticks).tickFormat(v => Number.isInteger(v) ? v : '').tickSizeOuter(0));
+  svg.append('text').attr('class', 'axt').attr('x', (m.left + W - m.right) / 2).attr('y', H - 2).attr('text-anchor', 'middle').text('Number of students');
+  const row = svg.selectAll('g.band').data(bands).join('g').attr('class', 'band').attr('transform', d => `translate(0,${y(d.name)})`);
+  row.append('text').attr('class', 'lbl').attr('x', m.left - 10).attr('y', y.bandwidth() / 2).attr('dy', '-0.1em').attr('text-anchor', 'end').text(d => d.name);
+  row.append('text').attr('class', 'rng').attr('x', m.left - 10).attr('y', y.bandwidth() / 2).attr('dy', '1.15em').attr('text-anchor', 'end').text(d => d.range);
+  const bars = row.append('rect').attr('x', x(0)).attr('height', y.bandwidth()).attr('rx', 4).style('fill', d => color[d.name]).attr('width', 0);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (still ? bars : bars.transition().duration(650)).attr('width', d => x(d.count) - x(0));
+  row.append('text').attr('class', 'val').attr('x', d => x(d.count) + 8).attr('y', y.bandwidth() / 2).attr('dy', '0.35em').text(d => `${d.count} (${d.pct}%)`);
+}
+async function readReport() {
+  await load();
+  if (!S.gradedStudents) return go('report');
+  const r = await (await api('/report/data')).json();
+  app.innerHTML = shell('Read Report', '', `<h2 class="rtitle">${esc(r.className)} report</h2><p class="sub" style="margin:0">Generated ${esc(r.date)}</p>
+    <p class="verdict ${r.analysis.scenario}">${esc(r.analysis.headline)}</p>
+    <div class="chartcard"><b>Student ranking</b><div id="chart"></div></div>
+    ${r.analysis.paragraphs.map(p => `<p class="para">${esc(p)}</p>`).join('')}`, 'read');
+  drawBands(el('chart'), r.bands);
+}
+
+/* ---------- History: every send and download, newest first (Date, Action, File name, From/to) ---------- */
+const hfmt = iso => { const d = new Date(iso), p = n => String(n).padStart(2, '0'); return { t: `${p(d.getHours())}:${p(d.getMinutes())}`, d: `${p(d.getDate())}-${p(d.getMonth() + 1)}-${d.getFullYear()}` }; };
+async function history() {
+  await load();
+  const list = await (await api('/history')).json();
+  app.innerHTML = shell('History', '', `<div class="histwrap"><div class="hist"><div class="h">Date</div><div class="h">Action</div><div class="h">File name</div><div class="h">From/to</div>
+    ${list.map(e => { const f = hfmt(e.at); return `<div class="hr"><div class="dt"><b>${f.t}</b><span>${f.d}</span></div><div>${esc(e.action)}</div><div>${esc(e.file)}</div><div>${e.action === 'Send' ? esc(e.party) : 'You'}</div></div>`; }).join('')}</div>
+    <div class="clearbar"><button class="btn" id="clr">Clear History</button></div></div>`, 'history');
+  const undo = () => toast('History cleared', { label: 'Undo clear', sticky: true, run: async () => { await post('/history/undo'); await history(); toast('Undo complete'); } });
+  if (S.canUndoClear && !list.length) undo();   // the cleared state keeps its Undo clear button, even after a refresh
+  el('clr').onclick = () => {
+    if (!list.length) return notice('There’s nothing left to clear', () => { if (S.canUndoClear) undo(); });
+    dialog('Are you sure you want to clear History?', async () => { await api('/history', { method: 'DELETE' }); await history(); });
+  };
 }
 
 /* ---------- Upload ---------- */
@@ -271,9 +392,10 @@ async function upload() {
 }
 
 /* ---------- Router ---------- */
-const views = { home, questions, grading, ranking, upload };
+const views = { home, questions, grading, ranking, report, history, read: readReport, send: sendReport, download: downloadReport, upload };
 const go = r => { location.hash = r === 'home' ? '' : r; if (!location.hash) render(); };
 const render = async () => {
+  if (toastEl.classList.contains('sticky') && location.hash !== '#history') toastEl.classList.remove('show', 'sticky');
   try { await (views[location.hash.slice(1)] || home)(); }
   catch (e) {
     console.error(e);

@@ -58,7 +58,7 @@ nav.bar button:disabled{color:var(--mute);opacity:.5;cursor:default}
 .dlg{position:absolute;inset:0;background:rgba(10,15,30,.45);display:grid;place-items:center;z-index:20;padding:30px}
 .dlg div{background:var(--paper);border:2px solid var(--ink);border-radius:20px;padding:22px;text-align:center}
 .dlg p{margin:0 0 18px;font-size:19px}.dlg .pair{gap:14px}
-#toast{position:absolute;left:50%;bottom:68px;transform:translate(-50%,12px);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;z-index:30}
+#toast{position:absolute;left:50%;bottom:140px;transform:translate(-50%,12px);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;z-index:30}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
@@ -101,3 +101,45 @@ main{scroll-padding-bottom:76px}
 .gc{font-weight:700;font-variant-numeric:tabular-nums;display:flex;gap:10px;justify-content:flex-end;min-width:48px}
 .gc i{font-style:normal;color:var(--mute);width:12px}
 .gb{padding:0 0 10px 5px;border-bottom:1px solid var(--line)}
+
+/* home: buttons live in the lower half, the upper half is kept free for later */
+.homewrap{height:100%;display:flex;flex-direction:column}
+.hometop{flex:1;min-height:0}
+.homewrap .link{align-self:flex-start;margin-top:18px}
+/* report */
+.menu{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.item{display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:16px;font-size:17px}
+.item small{color:var(--mute);font-size:14px}
+.item:hover:not(:disabled){border-color:var(--ink)}
+.item:disabled{background:var(--wash);color:var(--mute);cursor:default}
+.form label{display:block;font-weight:500;margin-bottom:14px}
+.form select{display:block;width:100%;margin-top:6px;padding:11px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit}
+.form .lead{font-weight:500;color:var(--ink);font-size:16px;margin:0 0 8px}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.choice button{padding:14px;border:2px solid var(--line);border-radius:14px;background:var(--paper);font-weight:700;font-size:17px}
+.choice button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#toast.act{pointer-events:auto}
+#toast button{margin-left:14px;background:none;border:0;color:inherit;font-weight:700;text-decoration:underline;padding:0}
+
+/* read report */
+.rtitle{margin:4px 0 2px;font-size:24px;letter-spacing:-.02em}
+.verdict{margin:10px 0 0;font-weight:700}
+.verdict.doing-well{color:var(--ok)}.verdict.needs-attention{color:var(--miss)}
+.chartcard{border:1px solid var(--line);border-radius:16px;padding:12px 12px 6px;margin:14px 0}
+.chartcard svg{display:block;width:100%;height:auto;margin-top:4px}
+.chartcard text{fill:var(--ink);font:12px Figtree,system-ui,sans-serif}
+.chartcard .lbl{font-weight:700;font-size:13px}.chartcard .val{font-weight:700;font-size:13px}
+.chartcard .rng,.chartcard .axt,.chartcard .axis text{fill:var(--mute);font-size:10.5px}
+.chartcard .axis path,.chartcard .axis line{stroke:var(--mute)}
+.chartcard .grid line{stroke:var(--line)}
+.para{margin:0 0 14px;line-height:1.5}
+
+/* history */
+.histwrap{min-height:100%;display:flex;flex-direction:column}
+.hist{display:grid;grid-template-columns:80px 76px 1fr 66px;font-size:13px;margin-top:6px}
+.hist .h{font-weight:700;border-bottom:2px solid var(--ink);padding:8px 4px}
+.hr{display:contents}
+.hr>*{padding:10px 4px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.dt{display:flex;flex-direction:column}.dt span{color:var(--mute);font-size:12px}
+.clearbar{margin-top:auto;position:sticky;bottom:0;display:flex;justify-content:flex-end;padding-top:16px;background:linear-gradient(transparent,var(--paper) 30%)}
+#toast button.x{margin-left:10px;text-decoration:none;opacity:.8}

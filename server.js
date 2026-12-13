@@ -4,8 +4,12 @@ const PORT = process.env.PORT || 3000;
 const DATA = path.join(__dirname, 'data'), EXAMS = path.join(DATA, 'exams');
 const RESULTS = path.join(DATA, 'results.csv'), KEY = path.join(DATA, 'answer-key.json');
 const PUBLIC = path.join(__dirname, 'public');
+const OUTBOX = path.join(DATA, 'outbox'), HISTORY = path.join(DATA, 'history.json'), HIST_BACKUP = path.join(DATA, 'history.cleared.json');
+const report = require('./report');
+const RECIPIENTS = ['Principal', 'Huu Nghia', 'Dr. Mei'];
 const roster = JSON.parse(fs.readFileSync(path.join(DATA, 'class.json'))); // one fixed class of 35
 fs.mkdirSync(EXAMS, { recursive: true });
+fs.mkdirSync(OUTBOX, { recursive: true });
 
 const loadKey = () => fs.existsSync(KEY) ? JSON.parse(fs.readFileSync(KEY, 'utf8')) : [];
 const cell = s => /[",\n\r]/.test(s) ? '"' + String(s).replace(/"/g, '""') + '"' : String(s);
@@ -79,7 +83,7 @@ function resultsInfo() {
   const lines = fs.readFileSync(RESULTS, 'utf8').split('\n').slice(1).filter(Boolean);
   return { gradedStudents: new Set(lines.map(l => l.split(',')[0])).size, rv: Math.floor(fs.statSync(RESULTS).mtimeMs) };
 }
-const state = () => { const k = loadKey(); return { hasKey: k.length > 0, questionCount: k.length, exams: examIds(), graded: fs.existsSync(RESULTS), ...resultsInfo() }; };
+const state = () => { const k = loadKey(); return { hasKey: k.length > 0, questionCount: k.length, exams: examIds(), graded: fs.existsSync(RESULTS), historyCount: loadHistory().length, canUndoClear: fs.existsSync(HIST_BACKUP), ...resultsInfo() }; };
 // a changed key can make staged exams invalid: drop those and report how many
 function dropMismatched() {
   let dropped = 0;
@@ -110,6 +114,15 @@ function grade() {
   fs.writeFileSync(RESULTS, lines.join('\n') + '\n');
   ids.forEach(id => fs.unlinkSync(path.join(EXAMS, id + '.csv'))); // graded exams leave the upload list
   return { graded: ids.length };
+}
+
+/* ---------- Report: built from results.csv, sent (saved to data/outbox) or downloaded; every action is logged for History ---------- */
+const loadHistory = () => fs.existsSync(HISTORY) ? JSON.parse(fs.readFileSync(HISTORY, 'utf8')) : [];
+const logHistory = e => { const h = loadHistory(); h.unshift(e); fs.writeFileSync(HISTORY, JSON.stringify(h, null, 2)); if (fs.existsSync(HIST_BACKUP)) fs.unlinkSync(HIST_BACKUP); }; // new activity ends the chance to undo a clear
+function currentReport() {
+  if (!fs.existsSync(RESULTS)) return null;
+  const t = parseCsv(fs.readFileSync(RESULTS, 'utf8')), h = t.shift(), ix = Object.fromEntries(h.map((k, i) => [k, i]));
+  return report.build(t.map(x => ({ student: x[ix.student], question: +x[ix.question], label: x[ix.label], text: x[ix.question_text], ok: x[ix.is_correct] === '1' })));
 }
 
 const send = (res, code, body, type = 'application/json') => { res.writeHead(code, { 'Content-Type': type }); res.end(typeof body === 'string' ? body : JSON.stringify(body)); };
@@ -148,6 +161,49 @@ http.createServer(async (req, res) => {
       if (roster.includes(id) && fs.existsSync(f)) fs.unlinkSync(f);
       return send(res, 200, state());
     }
+    if (p === '/api/report/data' && m === 'GET') { // what the Read Report screen shows
+      const rep = currentReport();
+      return rep ? send(res, 200, report.publicView(rep)) : send(res, 404, { error: 'No results yet' });
+    }
+    if (p === '/api/report/download' && m === 'POST') {
+      const { format } = await readBody(req);
+      if (!['pdf', 'xlsx'].includes(format)) return send(res, 400, { error: 'Choose PDF or Excel.' });
+      const rep = currentReport();
+      if (!rep) return send(res, 400, { error: 'Nothing to report yet. Grade some exams first.' });
+      const f = report.render(rep, format);
+      logHistory({ id: Date.now().toString(36), at: new Date().toISOString(), action: 'Download', file: f.name, party: '' });
+      res.writeHead(200, { 'Content-Type': f.type, 'Content-Disposition': `attachment; filename="${f.name}"`, 'X-Filename': f.name });
+      return res.end(f.data);
+    }
+    if (p === '/api/report/send' && m === 'POST') {
+      const { to, format } = await readBody(req);
+      if (!RECIPIENTS.includes(to)) return send(res, 400, { error: 'Choose a recipient.' });
+      if (!['pdf', 'csv', 'xlsx'].includes(format)) return send(res, 400, { error: 'Choose a format.' });
+      const rep = currentReport();
+      if (!rep) return send(res, 400, { error: 'Nothing to report yet. Grade some exams first.' });
+      const f = report.render(rep, format), id = Date.now().toString(36);
+      fs.writeFileSync(path.join(OUTBOX, `${id}_${f.name}`), f.data); // "sending" = delivered to the outbox
+      logHistory({ id, at: new Date().toISOString(), action: 'Send', file: f.name, party: to });
+      return send(res, 200, { id, file: f.name, to, format });
+    }
+    if (p.startsWith('/api/report/send/') && m === 'DELETE') { // undo send
+      const id = path.basename(p);
+      fs.readdirSync(OUTBOX).filter(n => n.startsWith(id + '_')).forEach(n => fs.unlinkSync(path.join(OUTBOX, n)));
+      fs.writeFileSync(HISTORY, JSON.stringify(loadHistory().filter(e => e.id !== id), null, 2));
+      return send(res, 200, { ok: true });
+    }
+    if (p === '/api/history' && m === 'GET') return send(res, 200, loadHistory());
+    if (p === '/api/history' && m === 'DELETE') { // Clear History: keep a backup so it can be undone
+      const h = loadHistory();
+      if (h.length) { fs.writeFileSync(HIST_BACKUP, JSON.stringify(h)); fs.writeFileSync(HISTORY, '[]'); }
+      return send(res, 200, { cleared: h.length, ...state() });
+    }
+    if (p === '/api/history/undo' && m === 'POST') {
+      if (!fs.existsSync(HIST_BACKUP)) return send(res, 400, { error: 'Nothing to undo.' });
+      const h = JSON.parse(fs.readFileSync(HIST_BACKUP, 'utf8'));
+      fs.writeFileSync(HISTORY, JSON.stringify(h, null, 2)); fs.unlinkSync(HIST_BACKUP);
+      return send(res, 200, { restored: h.length, ...state() });
+    }
     if (p === '/api/grade' && m === 'POST') {
       if (!loadKey().length) return send(res, 400, { error: 'Add the answer key first.' });
       if (!examIds().length) return send(res, 400, { error: 'Upload at least one exam first.' });
@@ -156,7 +212,8 @@ http.createServer(async (req, res) => {
     }
     if (p === '/api/reset' && m === 'POST') {
       examIds().forEach(id => fs.unlinkSync(path.join(EXAMS, id + '.csv')));
-      [RESULTS, KEY].forEach(f => fs.existsSync(f) && fs.unlinkSync(f));
+      [RESULTS, KEY, HISTORY, HIST_BACKUP].forEach(f => fs.existsSync(f) && fs.unlinkSync(f));
+      fs.readdirSync(OUTBOX).forEach(n => fs.unlinkSync(path.join(OUTBOX, n)));
       return send(res, 200, state());
     }
     if (p.startsWith('/api/')) return send(res, 404, { error: 'Not found' });

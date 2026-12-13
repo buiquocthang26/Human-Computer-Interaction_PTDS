@@ -1,0 +1,376 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [6 0 R 8 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 7692 >>
+stream
+BT /F2 22 Tf 50 784 Td (PTDS Class Report) Tj ET
+BT /F1 10 Tf 50 764 Td (Generated 2026-12-13) Tj ET
+BT /F2 14 Tf 50 742 Td (Summary) Tj ET
+BT /F1 10 Tf 50 726 Td (Students graded) Tj ET
+BT /F2 10 Tf 310 726 Td (35) Tj ET
+BT /F1 10 Tf 50 712 Td (Questions on the exam) Tj ET
+BT /F2 10 Tf 310 712 Td (35) Tj ET
+BT /F1 10 Tf 50 698 Td (Questions missed by at least 1 student) Tj ET
+BT /F2 10 Tf 310 698 Td (31) Tj ET
+BT /F1 10 Tf 50 684 Td (Class average) Tj ET
+BT /F2 10 Tf 310 684 Td (79) Tj ET
+BT /F1 10 Tf 50 670 Td (Excellent \(>=80\)) Tj ET
+BT /F2 10 Tf 310 670 Td (21) Tj ET
+BT /F1 10 Tf 50 656 Td (Good \(>50, <80\)) Tj ET
+BT /F2 10 Tf 310 656 Td (13) Tj ET
+BT /F1 10 Tf 50 642 Td (Struggle \(<51\)) Tj ET
+BT /F2 10 Tf 310 642 Td (1) Tj ET
+BT /F2 14 Tf 50 620 Td (Students) Tj ET
+BT /F2 10 Tf 50 604 Td (Name) Tj ET
+BT /F2 10 Tf 190 604 Td (Score) Tj ET
+BT /F2 10 Tf 260 604 Td (Band) Tj ET
+BT /F2 10 Tf 360 604 Td (Rank) Tj ET
+BT /F2 10 Tf 440 604 Td (Correct) Tj ET
+0.75 G 50 600 m 545 600 l S
+BT /F1 10 Tf 50 584 Td (StudentA) Tj ET
+BT /F1 10 Tf 190 584 Td (40) Tj ET
+BT /F1 10 Tf 260 584 Td (Struggle) Tj ET
+BT /F1 10 Tf 360 584 Td (35) Tj ET
+BT /F1 10 Tf 440 584 Td (14 / 35) Tj ET
+BT /F1 10 Tf 50 570 Td (StudentB) Tj ET
+BT /F1 10 Tf 190 570 Td (83) Tj ET
+BT /F1 10 Tf 260 570 Td (Excellent) Tj ET
+BT /F1 10 Tf 360 570 Td (9) Tj ET
+BT /F1 10 Tf 440 570 Td (29 / 35) Tj ET
+BT /F1 10 Tf 50 556 Td (StudentC) Tj ET
+BT /F1 10 Tf 190 556 Td (77) Tj ET
+BT /F1 10 Tf 260 556 Td (Good) Tj ET
+BT /F1 10 Tf 360 556 Td (22) Tj ET
+BT /F1 10 Tf 440 556 Td (27 / 35) Tj ET
+BT /F1 10 Tf 50 542 Td (StudentD) Tj ET
+BT /F1 10 Tf 190 542 Td (74) Tj ET
+BT /F1 10 Tf 260 542 Td (Good) Tj ET
+BT /F1 10 Tf 360 542 Td (28) Tj ET
+BT /F1 10 Tf 440 542 Td (26 / 35) Tj ET
+BT /F1 10 Tf 50 528 Td (StudentE) Tj ET
+BT /F1 10 Tf 190 528 Td (83) Tj ET
+BT /F1 10 Tf 260 528 Td (Excellent) Tj ET
+BT /F1 10 Tf 360 528 Td (9) Tj ET
+BT /F1 10 Tf 440 528 Td (29 / 35) Tj ET
+BT /F1 10 Tf 50 514 Td (StudentF) Tj ET
+BT /F1 10 Tf 190 514 Td (71) Tj ET
+BT /F1 10 Tf 260 514 Td (Good) Tj ET
+BT /F1 10 Tf 360 514 Td (32) Tj ET
+BT /F1 10 Tf 440 514 Td (25 / 35) Tj ET
+BT /F1 10 Tf 50 500 Td (StudentG) Tj ET
+BT /F1 10 Tf 190 500 Td (69) Tj ET
+BT /F1 10 Tf 260 500 Td (Good) Tj ET
+BT /F1 10 Tf 360 500 Td (33) Tj ET
+BT /F1 10 Tf 440 500 Td (24 / 35) Tj ET
+BT /F1 10 Tf 50 486 Td (StudentH) Tj ET
+BT /F1 10 Tf 190 486 Td (80) Tj ET
+BT /F1 10 Tf 260 486 Td (Excellent) Tj ET
+BT /F1 10 Tf 360 486 Td (17) Tj ET
+BT /F1 10 Tf 440 486 Td (28 / 35) Tj ET
+BT /F1 10 Tf 50 472 Td (StudentI) Tj ET
+BT /F1 10 Tf 190 472 Td (80) Tj ET
+BT /F1 10 Tf 260 472 Td (Excellent) Tj ET
+BT /F1 10 Tf 360 472 Td (17) Tj ET
+BT /F1 10 Tf 440 472 Td (28 / 35) Tj ET
+BT /F1 10 Tf 50 458 Td (StudentJ) Tj ET
+BT /F1 10 Tf 190 458 Td (83) Tj ET
+BT /F1 10 Tf 260 458 Td (Excellent) Tj ET
+BT /F1 10 Tf 360 458 Td (9) Tj ET
+BT /F1 10 Tf 440 458 Td (29 / 35) Tj ET
+BT /F1 10 Tf 50 444 Td (StudentK) Tj ET
+BT /F1 10 Tf 190 444 Td (83) Tj ET
+BT /F1 10 Tf 260 444 Td (Excellent) Tj ET
+BT /F1 10 Tf 360 444 Td (9) Tj ET
+BT /F1 10 Tf 440 444 Td (29 / 35) Tj ET
+BT /F1 10 Tf 50 430 Td (StudentL) Tj ET
+BT /F1 10 Tf 190 430 Td (80) Tj ET
+BT /F1 10 Tf 260 430 Td (Excellent) Tj ET
+BT /F1 10 Tf 360 430 Td (17) Tj ET
+BT /F1 10 Tf 440 430 Td (28 / 35) Tj ET
+BT /F1 10 Tf 50 416 Td (StudentM) Tj ET
+BT /F1 10 Tf 190 416 Td (83) Tj ET
+BT /F1 10 Tf 260 416 Td (Excellent) Tj ET
+BT /F1 10 Tf 360 416 Td (9) Tj ET
+BT /F1 10 Tf 440 416 Td (29 / 35) Tj ET
+BT /F1 10 Tf 50 402 Td (StudentN) Tj ET
+BT /F1 10 Tf 190 402 Td (80) Tj ET
+BT /F1 10 Tf 260 402 Td (Excellent) Tj ET
+BT /F1 10 Tf 360 402 Td (17) Tj ET
+BT /F1 10 Tf 440 402 Td (28 / 35) Tj ET
+BT /F1 10 Tf 50 388 Td (StudentO) Tj ET
+BT /F1 10 Tf 190 388 Td (77) Tj ET
+BT /F1 10 Tf 260 388 Td (Good) Tj ET
+BT /F1 10 Tf 360 388 Td (22) Tj ET
+BT /F1 10 Tf 440 388 Td (27 / 35) Tj ET
+BT /F1 10 Tf 50 374 Td (StudentP) Tj ET
+BT /F1 10 Tf 190 374 Td (91) Tj ET
+BT /F1 10 Tf 260 374 Td (Excellent) Tj ET
+BT /F1 10 Tf 360 374 Td (1) Tj ET
+BT /F1 10 Tf 440 374 Td (32 / 35) Tj ET
+BT /F1 10 Tf 50 360 Td (StudentQ) Tj ET
+BT /F1 10 Tf 190 360 Td (86) Tj ET
+BT /F1 10 Tf 260 360 Td (Excellent) Tj ET
+BT /F1 10 Tf 360 360 Td (6) Tj ET
+BT /F1 10 Tf 440 360 Td (30 / 35) Tj ET
+BT /F1 10 Tf 50 346 Td (StudentR) Tj ET
+BT /F1 10 Tf 190 346 Td (77) Tj ET
+BT /F1 10 Tf 260 346 Td (Good) Tj ET
+BT /F1 10 Tf 360 346 Td (22) Tj ET
+BT /F1 10 Tf 440 346 Td (27 / 35) Tj ET
+BT /F1 10 Tf 50 332 Td (StudentS) Tj ET
+BT /F1 10 Tf 190 332 Td (86) Tj ET
+BT /F1 10 Tf 260 332 Td (Excellent) Tj ET
+BT /F1 10 Tf 360 332 Td (6) Tj ET
+BT /F1 10 Tf 440 332 Td (30 / 35) Tj ET
+BT /F1 10 Tf 50 318 Td (StudentT) Tj ET
+BT /F1 10 Tf 190 318 Td (74) Tj ET
+BT /F1 10 Tf 260 318 Td (Good) Tj ET
+BT /F1 10 Tf 360 318 Td (28) Tj ET
+BT /F1 10 Tf 440 318 Td (26 / 35) Tj ET
+BT /F1 10 Tf 50 304 Td (StudentU) Tj ET
+BT /F1 10 Tf 190 304 Td (74) Tj ET
+BT /F1 10 Tf 260 304 Td (Good) Tj ET
+BT /F1 10 Tf 360 304 Td (28) Tj ET
+BT /F1 10 Tf 440 304 Td (26 / 35) Tj ET
+BT /F1 10 Tf 50 290 Td (StudentV) Tj ET
+BT /F1 10 Tf 190 290 Td (89) Tj ET
+BT /F1 10 Tf 260 290 Td (Excellent) Tj ET
+BT /F1 10 Tf 360 290 Td (2) Tj ET
+BT /F1 10 Tf 440 290 Td (31 / 35) Tj ET
+BT /F1 10 Tf 50 276 Td (StudentW) Tj ET
+BT /F1 10 Tf 190 276 Td (77) Tj ET
+BT /F1 10 Tf 260 276 Td (Good) Tj ET
+BT /F1 10 Tf 360 276 Td (22) Tj ET
+BT /F1 10 Tf 440 276 Td (27 / 35) Tj ET
+BT /F1 10 Tf 50 262 Td (StudentX) Tj ET
+BT /F1 10 Tf 190 262 Td (89) Tj ET
+BT /F1 10 Tf 260 262 Td (Excellent) Tj ET
+BT /F1 10 Tf 360 262 Td (2) Tj ET
+BT /F1 10 Tf 440 262 Td (31 / 35) Tj ET
+BT /F1 10 Tf 50 248 Td (StudentY) Tj ET
+BT /F1 10 Tf 190 248 Td (83) Tj ET
+BT /F1 10 Tf 260 248 Td (Excellent) Tj ET
+BT /F1 10 Tf 360 248 Td (9) Tj ET
+BT /F1 10 Tf 440 248 Td (29 / 35) Tj ET
+BT /F1 10 Tf 50 234 Td (StudentZ) Tj ET
+BT /F1 10 Tf 190 234 Td (89) Tj ET
+BT /F1 10 Tf 260 234 Td (Excellent) Tj ET
+BT /F1 10 Tf 360 234 Td (2) Tj ET
+BT /F1 10 Tf 440 234 Td (31 / 35) Tj ET
+BT /F1 10 Tf 50 220 Td (StudentAA) Tj ET
+BT /F1 10 Tf 190 220 Td (86) Tj ET
+BT /F1 10 Tf 260 220 Td (Excellent) Tj ET
+BT /F1 10 Tf 360 220 Td (6) Tj ET
+BT /F1 10 Tf 440 220 Td (30 / 35) Tj ET
+BT /F1 10 Tf 50 206 Td (StudentAB) Tj ET
+BT /F1 10 Tf 190 206 Td (83) Tj ET
+BT /F1 10 Tf 260 206 Td (Excellent) Tj ET
+BT /F1 10 Tf 360 206 Td (9) Tj ET
+BT /F1 10 Tf 440 206 Td (29 / 35) Tj ET
+BT /F1 10 Tf 50 192 Td (StudentAC) Tj ET
+BT /F1 10 Tf 190 192 Td (83) Tj ET
+BT /F1 10 Tf 260 192 Td (Excellent) Tj ET
+BT /F1 10 Tf 360 192 Td (9) Tj ET
+BT /F1 10 Tf 440 192 Td (29 / 35) Tj ET
+BT /F1 10 Tf 50 178 Td (StudentAD) Tj ET
+BT /F1 10 Tf 190 178 Td (77) Tj ET
+BT /F1 10 Tf 260 178 Td (Good) Tj ET
+BT /F1 10 Tf 360 178 Td (22) Tj ET
+BT /F1 10 Tf 440 178 Td (27 / 35) Tj ET
+BT /F1 10 Tf 50 164 Td (StudentAE) Tj ET
+BT /F1 10 Tf 190 164 Td (80) Tj ET
+BT /F1 10 Tf 260 164 Td (Excellent) Tj ET
+BT /F1 10 Tf 360 164 Td (17) Tj ET
+BT /F1 10 Tf 440 164 Td (28 / 35) Tj ET
+BT /F1 10 Tf 50 150 Td (StudentAF) Tj ET
+BT /F1 10 Tf 190 150 Td (77) Tj ET
+BT /F1 10 Tf 260 150 Td (Good) Tj ET
+BT /F1 10 Tf 360 150 Td (22) Tj ET
+BT /F1 10 Tf 440 150 Td (27 / 35) Tj ET
+BT /F1 10 Tf 50 136 Td (StudentAG) Tj ET
+BT /F1 10 Tf 190 136 Td (63) Tj ET
+BT /F1 10 Tf 260 136 Td (Good) Tj ET
+BT /F1 10 Tf 360 136 Td (34) Tj ET
+BT /F1 10 Tf 440 136 Td (22 / 35) Tj ET
+BT /F1 10 Tf 50 122 Td (StudentAH) Tj ET
+BT /F1 10 Tf 190 122 Td (74) Tj ET
+BT /F1 10 Tf 260 122 Td (Good) Tj ET
+BT /F1 10 Tf 360 122 Td (28) Tj ET
+BT /F1 10 Tf 440 122 Td (26 / 35) Tj ET
+BT /F1 10 Tf 50 108 Td (StudentAI) Tj ET
+BT /F1 10 Tf 190 108 Td (89) Tj ET
+BT /F1 10 Tf 260 108 Td (Excellent) Tj ET
+BT /F1 10 Tf 360 108 Td (2) Tj ET
+BT /F1 10 Tf 440 108 Td (31 / 35) Tj ET
+BT /F1 9 Tf 272.5 30 Td (Page 1 of 2) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 5604 >>
+stream
+BT /F2 14 Tf 50 770 Td (Questions missed \(most missed first\)) Tj ET
+BT /F2 10 Tf 50 754 Td (No.) Tj ET
+BT /F2 10 Tf 100 754 Td (Label) Tj ET
+BT /F2 10 Tf 215 754 Td (Missed) Tj ET
+BT /F2 10 Tf 275 754 Td (Question) Tj ET
+0.75 G 50 750 m 545 750 l S
+BT /F1 9 Tf 50 734 Td (26) Tj ET
+BT /F1 9 Tf 100 734 Td (How to?) Tj ET
+BT /F1 9 Tf 215 734 Td (30) Tj ET
+BT /F1 9 Tf 275 734 Td (How to find x within this equation: 3x + 7 = 2x - 5?) Tj ET
+BT /F1 9 Tf 50 720 Td (9) Tj ET
+BT /F1 9 Tf 100 720 Td (What is?) Tj ET
+BT /F1 9 Tf 215 720 Td (26) Tj ET
+BT /F1 9 Tf 275 720 Td (What is the slope of the line y = 3x + 2?) Tj ET
+BT /F1 9 Tf 50 706 Td (12) Tj ET
+BT /F1 9 Tf 100 706 Td (Let x?) Tj ET
+BT /F1 9 Tf 215 706 Td (25) Tj ET
+BT /F1 9 Tf 275 706 Td (Let x be the speed of a bike; find the speed of a spaceship t?) Tj ET
+BT /F1 9 Tf 50 692 Td (8) Tj ET
+BT /F1 9 Tf 100 692 Td (Y having?) Tj ET
+BT /F1 9 Tf 215 692 Td (24) Tj ET
+BT /F1 9 Tf 275 692 Td (Y having a value of 3, what is x in 2x + y = 11?) Tj ET
+BT /F1 9 Tf 50 678 Td (6) Tj ET
+BT /F1 9 Tf 100 678 Td (Find X?) Tj ET
+BT /F1 9 Tf 215 678 Td (22) Tj ET
+BT /F1 9 Tf 275 678 Td (Find X when 3x - 4 = 11.) Tj ET
+BT /F1 9 Tf 50 664 Td (17) Tj ET
+BT /F1 9 Tf 100 664 Td (Convert km?) Tj ET
+BT /F1 9 Tf 215 664 Td (19) Tj ET
+BT /F1 9 Tf 275 664 Td (Convert 28 km to metres.) Tj ET
+BT /F1 9 Tf 50 650 Td (22) Tj ET
+BT /F1 9 Tf 100 650 Td (Find the?) Tj ET
+BT /F1 9 Tf 215 650 Td (17) Tj ET
+BT /F1 9 Tf 275 650 Td (Find the area of a circle with radius 4.) Tj ET
+BT /F1 9 Tf 50 636 Td (31) Tj ET
+BT /F1 9 Tf 100 636 Td (What is?) Tj ET
+BT /F1 9 Tf 215 636 Td (12) Tj ET
+BT /F1 9 Tf 275 636 Td (What is the derivative of x^6?) Tj ET
+BT /F1 9 Tf 50 622 Td (4) Tj ET
+BT /F1 9 Tf 100 622 Td (Find the?) Tj ET
+BT /F1 9 Tf 215 622 Td (7) Tj ET
+BT /F1 9 Tf 275 622 Td (Find the area of a circle with radius 5.) Tj ET
+BT /F1 9 Tf 50 608 Td (3) Tj ET
+BT /F1 9 Tf 100 608 Td (What is?) Tj ET
+BT /F1 9 Tf 215 608 Td (5) Tj ET
+BT /F1 9 Tf 275 608 Td (What is 24% of 280?) Tj ET
+BT /F1 9 Tf 50 594 Td (11) Tj ET
+BT /F1 9 Tf 100 594 Td (Convert km?) Tj ET
+BT /F1 9 Tf 215 594 Td (5) Tj ET
+BT /F1 9 Tf 275 594 Td (Convert 2 km to metres.) Tj ET
+BT /F1 9 Tf 50 580 Td (16) Tj ET
+BT /F1 9 Tf 100 580 Td (Find the?) Tj ET
+BT /F1 9 Tf 215 580 Td (5) Tj ET
+BT /F1 9 Tf 275 580 Td (Find the area of a circle with radius 9.) Tj ET
+BT /F1 9 Tf 50 566 Td (28) Tj ET
+BT /F1 9 Tf 100 566 Td (Find the?) Tj ET
+BT /F1 9 Tf 215 566 Td (5) Tj ET
+BT /F1 9 Tf 275 566 Td (Find the area of a circle with radius 10.) Tj ET
+BT /F1 9 Tf 50 552 Td (34) Tj ET
+BT /F1 9 Tf 100 552 Td (Find the?) Tj ET
+BT /F1 9 Tf 215 552 Td (5) Tj ET
+BT /F1 9 Tf 275 552 Td (Find the area of a circle with radius 11.) Tj ET
+BT /F1 9 Tf 50 538 Td (1) Tj ET
+BT /F1 9 Tf 100 538 Td (What is?) Tj ET
+BT /F1 9 Tf 215 538 Td (4) Tj ET
+BT /F1 9 Tf 275 538 Td (What is the derivative of x^4?) Tj ET
+BT /F1 9 Tf 50 524 Td (2) Tj ET
+BT /F1 9 Tf 100 524 Td (Simplify the?) Tj ET
+BT /F1 9 Tf 215 524 Td (4) Tj ET
+BT /F1 9 Tf 275 524 Td (Simplify the expression 7\(x + 6\).) Tj ET
+BT /F1 9 Tf 50 510 Td (5) Tj ET
+BT /F1 9 Tf 100 510 Td (Convert km?) Tj ET
+BT /F1 9 Tf 215 510 Td (4) Tj ET
+BT /F1 9 Tf 275 510 Td (Convert 7 km to metres.) Tj ET
+BT /F1 9 Tf 50 496 Td (7) Tj ET
+BT /F1 9 Tf 100 496 Td (What is?) Tj ET
+BT /F1 9 Tf 215 496 Td (4) Tj ET
+BT /F1 9 Tf 275 496 Td (What is the derivative of x^2?) Tj ET
+BT /F1 9 Tf 50 482 Td (18) Tj ET
+BT /F1 9 Tf 100 482 Td (Solve for?) Tj ET
+BT /F1 9 Tf 215 482 Td (4) Tj ET
+BT /F1 9 Tf 275 482 Td (Solve for x: 2x + 1 = 33.) Tj ET
+BT /F1 9 Tf 50 468 Td (29) Tj ET
+BT /F1 9 Tf 100 468 Td (Convert km?) Tj ET
+BT /F1 9 Tf 215 468 Td (4) Tj ET
+BT /F1 9 Tf 275 468 Td (Convert 61 km to metres.) Tj ET
+BT /F1 9 Tf 50 454 Td (14) Tj ET
+BT /F1 9 Tf 100 454 Td (Simplify the?) Tj ET
+BT /F1 9 Tf 215 454 Td (3) Tj ET
+BT /F1 9 Tf 275 454 Td (Simplify the expression 9\(x + 7\).) Tj ET
+BT /F1 9 Tf 50 440 Td (20) Tj ET
+BT /F1 9 Tf 100 440 Td (Simplify the?) Tj ET
+BT /F1 9 Tf 215 440 Td (3) Tj ET
+BT /F1 9 Tf 275 440 Td (Simplify the expression 9\(x + 7\).) Tj ET
+BT /F1 9 Tf 50 426 Td (21) Tj ET
+BT /F1 9 Tf 100 426 Td (What is?) Tj ET
+BT /F1 9 Tf 215 426 Td (3) Tj ET
+BT /F1 9 Tf 275 426 Td (What is 36% of 31?) Tj ET
+BT /F1 9 Tf 50 412 Td (24) Tj ET
+BT /F1 9 Tf 100 412 Td (Solve for?) Tj ET
+BT /F1 9 Tf 215 412 Td (3) Tj ET
+BT /F1 9 Tf 275 412 Td (Solve for x: 5x + 2 = 60.) Tj ET
+BT /F1 9 Tf 50 398 Td (32) Tj ET
+BT /F1 9 Tf 100 398 Td (Simplify the?) Tj ET
+BT /F1 9 Tf 215 398 Td (3) Tj ET
+BT /F1 9 Tf 275 398 Td (Simplify the expression 3\(x + 2\).) Tj ET
+BT /F1 9 Tf 50 384 Td (19) Tj ET
+BT /F1 9 Tf 100 384 Td (What is?) Tj ET
+BT /F1 9 Tf 215 384 Td (2) Tj ET
+BT /F1 9 Tf 275 384 Td (What is the derivative of x^5?) Tj ET
+BT /F1 9 Tf 50 370 Td (25) Tj ET
+BT /F1 9 Tf 100 370 Td (What is?) Tj ET
+BT /F1 9 Tf 215 370 Td (2) Tj ET
+BT /F1 9 Tf 275 370 Td (What is the derivative of x^6?) Tj ET
+BT /F1 9 Tf 50 356 Td (27) Tj ET
+BT /F1 9 Tf 100 356 Td (What is?) Tj ET
+BT /F1 9 Tf 215 356 Td (2) Tj ET
+BT /F1 9 Tf 275 356 Td (What is 44% of 211?) Tj ET
+BT /F1 9 Tf 50 342 Td (30) Tj ET
+BT /F1 9 Tf 100 342 Td (Solve for?) Tj ET
+BT /F1 9 Tf 215 342 Td (2) Tj ET
+BT /F1 9 Tf 275 342 Td (Solve for x: 4x + 1 = 27.) Tj ET
+BT /F1 9 Tf 50 328 Td (13) Tj ET
+BT /F1 9 Tf 100 328 Td (What is?) Tj ET
+BT /F1 9 Tf 215 328 Td (1) Tj ET
+BT /F1 9 Tf 275 328 Td (What is the derivative of x^5?) Tj ET
+BT /F1 9 Tf 50 314 Td (33) Tj ET
+BT /F1 9 Tf 100 314 Td (What is?) Tj ET
+BT /F1 9 Tf 215 314 Td (1) Tj ET
+BT /F1 9 Tf 275 314 Td (What is 55% of 129?) Tj ET
+BT /F1 9 Tf 272.5 30 Td (Page 2 of 2) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000008064 00000 n 
+0000008200 00000 n 
+0000013856 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+13992
+%%EOF
