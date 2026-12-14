@@ -2,211 +2,61 @@
   {
     "id": 1,
     "label": "What is…",
-    "text": "What is the derivative of x^4?",
-    "answer": "B"
+    "text": "What is the derivative of x^5?",
+    "answer": "C"
   },
   {
     "id": 2,
     "label": "Simplify the…",
-    "text": "Simplify the expression 7(x + 6).",
-    "answer": "A"
+    "text": "Simplify the expression 6(x + 9).",
+    "answer": "C"
   },
   {
     "id": 3,
     "label": "What is…",
-    "text": "What is 24% of 280?",
+    "text": "What is 33% of 298?",
     "answer": "D"
   },
   {
     "id": 4,
     "label": "Find the…",
-    "text": "Find the area of a circle with radius 5.",
+    "text": "Find the area of a circle with radius 2.",
     "answer": "A"
   },
   {
     "id": 5,
     "label": "Convert km…",
-    "text": "Convert 7 km to metres.",
-    "answer": "C"
+    "text": "Convert 18 km to metres.",
+    "answer": "A"
   },
   {
     "id": 6,
-    "label": "Find X…",
-    "text": "Find X when 3x - 4 = 11.",
+    "label": "Solve for…",
+    "text": "Solve for x: 4x + 7 = 60.",
     "answer": "B"
   },
   {
     "id": 7,
     "label": "What is…",
-    "text": "What is the derivative of x^2?",
+    "text": "What is the derivative of x^4?",
     "answer": "A"
   },
   {
     "id": 8,
-    "label": "Y having…",
-    "text": "Y having a value of 3, what is x in 2x + y = 11?",
-    "answer": "B"
+    "label": "Simplify the…",
+    "text": "Simplify the expression 6(x + 6).",
+    "answer": "A"
   },
   {
     "id": 9,
     "label": "What is…",
-    "text": "What is the slope of the line y = 3x + 2?",
+    "text": "What is 64% of 368?",
     "answer": "B"
   },
   {
     "id": 10,
     "label": "Find the…",
-    "text": "Find the area of a circle with radius 12.",
-    "answer": "C"
-  },
-  {
-    "id": 11,
-    "label": "Convert km…",
-    "text": "Convert 2 km to metres.",
-    "answer": "A"
-  },
-  {
-    "id": 12,
-    "label": "Let x…",
-    "text": "Let x be the speed of a bike; find the speed of a spaceship that is 40 times faster.",
-    "answer": "B"
-  },
-  {
-    "id": 13,
-    "label": "What is…",
-    "text": "What is the derivative of x^5?",
+    "text": "Find the area of a circle with radius 3.",
     "answer": "D"
-  },
-  {
-    "id": 14,
-    "label": "Simplify the…",
-    "text": "Simplify the expression 9(x + 7).",
-    "answer": "B"
-  },
-  {
-    "id": 15,
-    "label": "What is…",
-    "text": "What is 28% of 177?",
-    "answer": "B"
-  },
-  {
-    "id": 16,
-    "label": "Find the…",
-    "text": "Find the area of a circle with radius 9.",
-    "answer": "D"
-  },
-  {
-    "id": 17,
-    "label": "Convert km…",
-    "text": "Convert 28 km to metres.",
-    "answer": "D"
-  },
-  {
-    "id": 18,
-    "label": "Solve for…",
-    "text": "Solve for x: 2x + 1 = 33.",
-    "answer": "D"
-  },
-  {
-    "id": 19,
-    "label": "What is…",
-    "text": "What is the derivative of x^5?",
-    "answer": "B"
-  },
-  {
-    "id": 20,
-    "label": "Simplify the…",
-    "text": "Simplify the expression 9(x + 7).",
-    "answer": "C"
-  },
-  {
-    "id": 21,
-    "label": "What is…",
-    "text": "What is 36% of 31?",
-    "answer": "D"
-  },
-  {
-    "id": 22,
-    "label": "Find the…",
-    "text": "Find the area of a circle with radius 4.",
-    "answer": "D"
-  },
-  {
-    "id": 23,
-    "label": "Convert km…",
-    "text": "Convert 75 km to metres.",
-    "answer": "B"
-  },
-  {
-    "id": 24,
-    "label": "Solve for…",
-    "text": "Solve for x: 5x + 2 = 60.",
-    "answer": "C"
-  },
-  {
-    "id": 25,
-    "label": "What is…",
-    "text": "What is the derivative of x^6?",
-    "answer": "D"
-  },
-  {
-    "id": 26,
-    "label": "How to…",
-    "text": "How to find x within this equation: 3x + 7 = 2x - 5?",
-    "answer": "C"
-  },
-  {
-    "id": 27,
-    "label": "What is…",
-    "text": "What is 44% of 211?",
-    "answer": "D"
-  },
-  {
-    "id": 28,
-    "label": "Find the…",
-    "text": "Find the area of a circle with radius 10.",
-    "answer": "C"
-  },
-  {
-    "id": 29,
-    "label": "Convert km…",
-    "text": "Convert 61 km to metres.",
-    "answer": "D"
-  },
-  {
-    "id": 30,
-    "label": "Solve for…",
-    "text": "Solve for x: 4x + 1 = 27.",
-    "answer": "A"
-  },
-  {
-    "id": 31,
-    "label": "What is…",
-    "text": "What is the derivative of x^6?",
-    "answer": "D"
-  },
-  {
-    "id": 32,
-    "label": "Simplify the…",
-    "text": "Simplify the expression 3(x + 2).",
-    "answer": "B"
-  },
-  {
-    "id": 33,
-    "label": "What is…",
-    "text": "What is 55% of 129?",
-    "answer": "D"
-  },
-  {
-    "id": 34,
-    "label": "Find the…",
-    "text": "Find the area of a circle with radius 11.",
-    "answer": "A"
-  },
-  {
-    "id": 35,
-    "label": "Convert km…",
-    "text": "Convert 88 km to metres.",
-    "answer": "C"
   }
 ]
