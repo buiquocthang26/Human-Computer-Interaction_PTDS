@@ -1,0 +1,63 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [6 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 1876 >>
+stream
+BT 0 g /F2 24 Tf 50 784 Td (Class 12A5 report) Tj ET
+BT 0 g /F1 10 Tf 50 764 Td (Generated 2026-12-14) Tj ET
+BT 0 g /F2 14 Tf 50 742 Td (Student ranking) Tj ET
+BT 0 g /F2 11 Tf 50 705 Td (Excellent) Tj ET
+BT 0 g /F1 8 Tf 50 693 Td (>=80) Tj ET
+0.12 0.54 0.37 rg 170 694 290 20 re f
+BT 0 g /F2 11 Tf 468 702 Td (21 \(60%\)) Tj ET
+BT 0 g /F2 11 Tf 50 671 Td (Good) Tj ET
+BT 0 g /F1 8 Tf 50 659 Td (>50, <80) Tj ET
+0.11 0.25 0.85 rg 170 660 180 20 re f
+BT 0 g /F2 11 Tf 358 668 Td (13 \(37%\)) Tj ET
+BT 0 g /F2 11 Tf 50 637 Td (Struggle) Tj ET
+BT 0 g /F1 8 Tf 50 625 Td (<51) Tj ET
+0.85 0.27 0.23 rg 170 626 14 20 re f
+BT 0 g /F2 11 Tf 192 634 Td (1 \(3%\)) Tj ET
+0.6 G 170 620 m 170 694 l S
+BT 0 g /F2 14 Tf 50 586 Td (Analysis) Tj ET
+BT 0 g /F2 11 Tf 50 560 Td (Doing well: most students are on track) Tj ET
+BT 0 g /F1 11 Tf 50 538 Td (35 students took the exam and the class average was 79 out of 100. 21 students are Excellent) Tj ET
+BT 0 g /F1 11 Tf 50 522 Td (\(60%\), 13 Good \(37%\) and 1 Struggle \(3%\).) Tj ET
+BT 0 g /F1 11 Tf 50 500 Td (Most of the class is doing well: 34 of 35 students \(97%\) scored Excellent or Good, and the largest) Tj ET
+BT 0 g /F1 11 Tf 50 484 Td (group is Excellent. Only 1 student is struggling \(3%\): StudentA.) Tj ET
+BT 0 g /F1 11 Tf 50 462 Td (Recommendation: keep the current pace and give the struggling students extra practice.) Tj ET
+BT 0 g /F1 11 Tf 50 446 Td (Questions missed most often: Question 26, "How to find x within this equation: 3x + 7 = 2x - 5?") Tj ET
+BT 0 g /F1 11 Tf 50 430 Td (\(missed by 30 of 35\); Question 9, "What is the slope of the line y = 3x + 2?" \(missed by 26 of 35\);) Tj ET
+BT 0 g /F1 11 Tf 50 414 Td (Question 12, "Let x be the speed of a bike; find the speed of a spaceship that is 4?" \(missed by) Tj ET
+BT 0 g /F1 11 Tf 50 398 Td (25 of 35\).) Tj ET
+BT 0 g /F1 9 Tf 272.5 30 Td (Page 1 of 1) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000000314 00000 n 
+0000002242 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2378
+%%EOF

@@ -4,7 +4,7 @@ const bc = 'BroadcastChannel' in window ? new BroadcastChannel('ptds') : null;
 const api = (p, o) => fetch('/api' + p, o).then(r => { if (o && o.method && o.method !== 'GET') bc && bc.postMessage('changed'); return r; });
 const post = (p, b) => api(p, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b || {}) });
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const BACK = { questions: 'home', grading: 'home', ranking: 'grading', report: 'home', history: 'report', read: 'report', send: 'report', download: 'report', upload: 'home' };
+const BACK = { questions: 'home', grading: 'home', ranking: 'grading', report: 'home', notifications: 'home', history: 'report', read: 'report', send: 'report', download: 'report', upload: 'home' };
 let rejected = [], busy = false, tt;
 
 function toast(m, act) {
@@ -46,14 +46,16 @@ async function results() {
 }
 if (bc) bc.onmessage = () => { if (!document.getElementById('qn')) render(); }; // don't wipe a half-typed answer key
 
-const shell = (title, side, body, route) => `<header class="top"><h1>${title}</h1><span>${side}</span></header><main>${body}</main>
+const shell = (title, side, body, route) => `<header class="top"><h1>${title}</h1><span class="side">${side}</span></header><main>${body}</main>
 <nav class="bar"><button data-go="home">Home</button><button data-go="${BACK[route] || 'home'}" ${BACK[route] ? '' : 'data-main'}>Return</button></nav>`;
 
 /* ---------- Home ---------- */
 async function home() {
   await load();
   const n = S.gradedStudents, up = !S.hasKey ? 'Add answer key' : S.exams.length ? `${S.exams.length} ready to grade` : 'Key ready';
-  app.innerHTML = shell('PTDS', 'Hello, user', `<div class="homewrap"><div class="hometop"></div><div class="tiles">
+  const un = S.unread || 0;
+  const bell = `<button class="bell" data-go="notifications" aria-label="Notifications${un ? `, ${un} unread` : ''}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>${un ? `<i>${un > 9 ? '9+' : un}</i>` : ''}</button>`;
+  app.innerHTML = shell('PTDS', `Hello, user${bell}`, `<div class="homewrap"><div class="hometop"></div><div class="tiles">
     <button class="tile" data-go="questions"><b>Questions</b><small>${n ? 'Most missed' : 'No results yet'}</small></button>
     <button class="tile" data-go="grading"><b>Grading</b><small>${n ? n + ' students' : 'No results yet'}</small></button>
     <button class="tile" data-go="report"><b>Report</b><small>${n ? 'Send or download' : 'No results yet'}</small></button>
@@ -206,7 +208,7 @@ async function sendReport() {
     const r = await post('/report/send', { to: to.value, format: fmt.value }), j = await r.json();
     if (!r.ok) { el('err').textContent = j.error; btn.textContent = 'Send'; btn.disabled = false; return; }
     go('report');
-    toast(`Sent to ${j.to} (${FMT[j.format]})`, { label: 'Undo send', run: async () => { await api('/report/send/' + j.id, { method: 'DELETE' }); toast('Send undone'); } });
+    toast('Sent success', { label: 'Undo send', run: async () => { await api('/report/send/' + j.id, { method: 'DELETE' }); toast('Send undone'); } });
   };
 }
 async function downloadReport() {
@@ -281,6 +283,18 @@ async function history() {
     if (!list.length) return notice('There’s nothing left to clear', () => { if (S.canUndoClear) undo(); });
     dialog('Are you sure you want to clear History?', async () => { await api('/history', { method: 'DELETE' }); await history(); });
   };
+}
+
+/* ---------- Notifications: "Download success" / "Sent success", opened from the bell on the main screen ---------- */
+async function notifications() {
+  await load();
+  const list = await (await api('/notifications')).json();
+  const items = list.map(n => { const f = hfmt(n.at); return `<div class="nitem${n.read ? '' : ' unread'}"><span class="ncheck" aria-hidden="true">✓</span><div class="nbody"><b>${esc(n.title)}</b><p>${esc(n.detail)}</p><small>${f.t} ${f.d}</small></div>${n.read ? '' : '<i class="dot" role="img" aria-label="Unread"></i>'}</div>`; }).join('');
+  app.innerHTML = shell('Notifications', '', list.length
+    ? `<div class="histwrap"><div class="nlist">${items}</div><div class="clearbar"><button class="btn" id="nclr">Clear all</button></div></div>`
+    : '<p class="hint" style="text-align:left;margin-top:16px">No notifications yet. Finished downloads and sent reports show up here.</p>', 'notifications');
+  if (list.some(n => !n.read)) await post('/notifications/read'); // seen now: the badge on the main screen clears
+  const c = el('nclr'); if (c) c.onclick = async () => { await api('/notifications', { method: 'DELETE' }); notifications(); };
 }
 
 /* ---------- Upload ---------- */
@@ -392,9 +406,10 @@ async function upload() {
 }
 
 /* ---------- Router ---------- */
-const views = { home, questions, grading, ranking, report, history, read: readReport, send: sendReport, download: downloadReport, upload };
+const views = { home, questions, grading, ranking, report, history, notifications, read: readReport, send: sendReport, download: downloadReport, upload };
 const go = r => { location.hash = r === 'home' ? '' : r; if (!location.hash) render(); };
 const render = async () => {
+  document.querySelector('.phone').dataset.route = location.hash.slice(1) || 'home'; // lets CSS move pop-ups away from the main screen's buttons
   if (toastEl.classList.contains('sticky') && location.hash !== '#history') toastEl.classList.remove('show', 'sticky');
   try { await (views[location.hash.slice(1)] || home)(); }
   catch (e) {

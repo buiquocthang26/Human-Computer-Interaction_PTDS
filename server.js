@@ -4,7 +4,7 @@ const PORT = process.env.PORT || 3000;
 const DATA = path.join(__dirname, 'data'), EXAMS = path.join(DATA, 'exams');
 const RESULTS = path.join(DATA, 'results.csv'), KEY = path.join(DATA, 'answer-key.json');
 const PUBLIC = path.join(__dirname, 'public');
-const OUTBOX = path.join(DATA, 'outbox'), HISTORY = path.join(DATA, 'history.json'), HIST_BACKUP = path.join(DATA, 'history.cleared.json');
+const OUTBOX = path.join(DATA, 'outbox'), HISTORY = path.join(DATA, 'history.json'), HIST_BACKUP = path.join(DATA, 'history.cleared.json'), NOTIFS = path.join(DATA, 'notifications.json');
 const report = require('./report');
 const RECIPIENTS = ['Principal', 'Huu Nghia', 'Dr. Mei'];
 const roster = JSON.parse(fs.readFileSync(path.join(DATA, 'class.json'))); // one fixed class of 35
@@ -83,7 +83,7 @@ function resultsInfo() {
   const lines = fs.readFileSync(RESULTS, 'utf8').split('\n').slice(1).filter(Boolean);
   return { gradedStudents: new Set(lines.map(l => l.split(',')[0])).size, rv: Math.floor(fs.statSync(RESULTS).mtimeMs) };
 }
-const state = () => { const k = loadKey(); return { hasKey: k.length > 0, questionCount: k.length, exams: examIds(), graded: fs.existsSync(RESULTS), historyCount: loadHistory().length, canUndoClear: fs.existsSync(HIST_BACKUP), ...resultsInfo() }; };
+const state = () => { const k = loadKey(); return { hasKey: k.length > 0, questionCount: k.length, exams: examIds(), graded: fs.existsSync(RESULTS), historyCount: loadHistory().length, unread: loadNotifs().filter(n => !n.read).length, canUndoClear: fs.existsSync(HIST_BACKUP), ...resultsInfo() }; };
 // a changed key can make staged exams invalid: drop those and report how many
 function dropMismatched() {
   let dropped = 0;
@@ -118,6 +118,10 @@ function grade() {
 
 /* ---------- Report: built from results.csv, sent (saved to data/outbox) or downloaded; every action is logged for History ---------- */
 const loadHistory = () => fs.existsSync(HISTORY) ? JSON.parse(fs.readFileSync(HISTORY, 'utf8')) : [];
+/* Notifications: "Download success" / "Sent success" entries for the bell on the main screen (same id as the History entry, so Undo send removes both) */
+const loadNotifs = () => fs.existsSync(NOTIFS) ? JSON.parse(fs.readFileSync(NOTIFS, 'utf8')) : [];
+const saveNotifs = l => fs.writeFileSync(NOTIFS, JSON.stringify(l.slice(0, 50), null, 2));
+const notify = (id, title, detail) => saveNotifs([{ id, at: new Date().toISOString(), title, detail, read: false }, ...loadNotifs()]);
 const logHistory = e => { const h = loadHistory(); h.unshift(e); fs.writeFileSync(HISTORY, JSON.stringify(h, null, 2)); if (fs.existsSync(HIST_BACKUP)) fs.unlinkSync(HIST_BACKUP); }; // new activity ends the chance to undo a clear
 function currentReport() {
   if (!fs.existsSync(RESULTS)) return null;
@@ -171,7 +175,9 @@ http.createServer(async (req, res) => {
       const rep = currentReport();
       if (!rep) return send(res, 400, { error: 'Nothing to report yet. Grade some exams first.' });
       const f = report.render(rep, format);
-      logHistory({ id: Date.now().toString(36), at: new Date().toISOString(), action: 'Download', file: f.name, party: '' });
+      const id = Date.now().toString(36);
+      logHistory({ id, at: new Date().toISOString(), action: 'Download', file: f.name, party: '' });
+      notify(id, 'Download success', f.name);
       res.writeHead(200, { 'Content-Type': f.type, 'Content-Disposition': `attachment; filename="${f.name}"`, 'X-Filename': f.name });
       return res.end(f.data);
     }
@@ -184,14 +190,19 @@ http.createServer(async (req, res) => {
       const f = report.render(rep, format), id = Date.now().toString(36);
       fs.writeFileSync(path.join(OUTBOX, `${id}_${f.name}`), f.data); // "sending" = delivered to the outbox
       logHistory({ id, at: new Date().toISOString(), action: 'Send', file: f.name, party: to });
+      notify(id, 'Sent success', `${f.name} to ${to}`);
       return send(res, 200, { id, file: f.name, to, format });
     }
     if (p.startsWith('/api/report/send/') && m === 'DELETE') { // undo send
       const id = path.basename(p);
       fs.readdirSync(OUTBOX).filter(n => n.startsWith(id + '_')).forEach(n => fs.unlinkSync(path.join(OUTBOX, n)));
       fs.writeFileSync(HISTORY, JSON.stringify(loadHistory().filter(e => e.id !== id), null, 2));
+      saveNotifs(loadNotifs().filter(n => n.id !== id));
       return send(res, 200, { ok: true });
     }
+    if (p === '/api/notifications' && m === 'GET') return send(res, 200, loadNotifs());
+    if (p === '/api/notifications/read' && m === 'POST') { saveNotifs(loadNotifs().map(n => ({ ...n, read: true }))); return send(res, 200, state()); }
+    if (p === '/api/notifications' && m === 'DELETE') { saveNotifs([]); return send(res, 200, state()); }
     if (p === '/api/history' && m === 'GET') return send(res, 200, loadHistory());
     if (p === '/api/history' && m === 'DELETE') { // Clear History: keep a backup so it can be undone
       const h = loadHistory();
@@ -212,7 +223,7 @@ http.createServer(async (req, res) => {
     }
     if (p === '/api/reset' && m === 'POST') {
       examIds().forEach(id => fs.unlinkSync(path.join(EXAMS, id + '.csv')));
-      [RESULTS, KEY, HISTORY, HIST_BACKUP].forEach(f => fs.existsSync(f) && fs.unlinkSync(f));
+      [RESULTS, KEY, HISTORY, HIST_BACKUP, NOTIFS].forEach(f => fs.existsSync(f) && fs.unlinkSync(f));
       fs.readdirSync(OUTBOX).forEach(n => fs.unlinkSync(path.join(OUTBOX, n)));
       return send(res, 200, state());
     }
