@@ -61,7 +61,7 @@ const homePanel = h => !h
   ? `<div class="stats empty"><p>No exam results yet</p><small>Upload exams and start grading to see class stats here.</small></div>`
   : `<div class="stats">
     <section class="avg"><small>Class average</small><b>${h.avg}%</b><small>${h.n} students</small></section>
-    <section class="rank"><button class="more" data-go="ranking"><span>Ranking</span><span aria-hidden="true">›</span></button>
+    <section class="rank"><button class="more" data-go="ranking"><span>Students need Attention</span><span aria-hidden="true">›</span></button>
       <ul>${h.last.map(s => `<li><i>${s.rank}</i><span>${esc(s.name)}</span><b>${s.score}%</b></li>`).join('')}</ul></section></div>`;
 /* ---------- Home ---------- */
 async function home() {
@@ -71,9 +71,9 @@ async function home() {
   const un = S.unread || 0;
   const bell = `<button class="bell" data-go="notifications" aria-label="Notifications${un ? `, ${un} unread` : ''}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>${un ? `<i>${un > 9 ? '9+' : un}</i>` : ''}</button>`;
   app.innerHTML = shell('PTDS', `Hello, user${bell}`, `<div class="homewrap"><div class="hometop">${homePanel(hs)}</div><div class="tiles">
-    <button class="tile" data-go="questions"><b>Questions</b><small>${n ? 'Most missed' : 'No results yet'}</small></button>
-    <button class="tile" data-go="grading"><b>Grading</b><small>${n ? n + ' students' : 'No results yet'}</small></button>
-    <button class="tile" data-go="report"><b>Report</b><small>${n ? 'Send or download' : 'No results yet'}</small></button>
+    <button class="tile" data-go="questions" ${n ? '' : 'disabled'}><b>Questions</b><small>${n ? 'Most missed' : 'No results yet'}</small></button>
+    <button class="tile" data-go="grading" ${n ? '' : 'disabled'}><b>Grading</b><small>${n ? n + ' students' : 'No results yet'}</small></button>
+    <button class="tile" data-go="report" ${n ? '' : 'disabled'}><b>Report</b><small>${n ? 'Send or download' : 'No results yet'}</small></button>
     <button class="tile" data-go="upload"><b>Upload</b><small>${up}</small></button></div>
     <button class="link" id="reset">Reset demo data</button></div>`, 'home');
   document.getElementById('reset').onclick = () => dialog('Delete the answer key, uploaded exams and results?', async () => { await post('/reset'); rejected = []; toast('Demo data cleared'); render(); });
@@ -85,11 +85,11 @@ function notice(msg, onOk) {
   d.querySelector('#ok').onclick = () => { d.remove(); onOk && onOk(); };
   d.querySelector('#ok').focus();
 }
-function dialog(msg, onYes) {
+function dialog(msg, onYes, onNo) {
   const d = document.createElement('div'); d.className = 'dlg';
   d.innerHTML = `<div role="alertdialog"><p>${msg}</p><div class="pair" style="all:unset;display:flex;gap:14px;justify-content:center"><button class="btn" id="n">No</button><button class="btn pri" id="y" style="width:auto">Yes</button></div></div>`;
   app.parentElement.appendChild(d);
-  d.querySelector('#n').onclick = () => d.remove();
+  d.querySelector('#n').onclick = () => { d.remove(); onNo && onNo(); };
   d.querySelector('#y').onclick = async () => { d.remove(); await onYes(); };
   d.querySelector('#n').focus();
 }
@@ -416,7 +416,7 @@ async function upload() {
     const p = el('prog'); p.hidden = false; requestAnimationFrame(() => p.firstChild.style.width = '100%');
     const [res] = await Promise.all([post('/grade'), new Promise(r => setTimeout(r, 800))]);
     busy = false; rejected = [];
-    if (res.ok) { const j = await res.json(); toast(`Graded ${j.graded} exams`); go('questions'); } else { toast((await res.json()).error); upload(); }
+    if (res.ok) { const j = await res.json(); toast(`Graded ${j.graded} exams`); dialog('Do you want to check the questions?', () => go('questions'), () => go('home')); } else { toast((await res.json()).error); upload(); }
   };
 }
 

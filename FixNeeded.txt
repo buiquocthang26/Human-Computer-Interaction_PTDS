@@ -1,0 +1,2 @@
+implement Report
+Fix the layout to suit user's behaviours (Hand holding phone)
